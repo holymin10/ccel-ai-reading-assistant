@@ -1,0 +1,444 @@
+/**
+ * CSS Styles for Global AI Chatbot
+ * 
+ * Author: Sungmin Choi (Calvin University CS Senior Project)
+ * Custom styling for the CCEL AI Chatbot interface
+ */
+
+/* ===============================================
+   FLOATING CHATBOT BUTTON
+   =============================================== */
+
+.ai-chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.ai-chatbot-float-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-chatbot-float-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+}
+
+/* ===============================================
+   CHATBOT WINDOW
+   =============================================== */
+
+.ai-chatbot-window {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 400px;
+    max-width: calc(100vw - 40px);
+    height: 500px;
+    max-height: calc(100vh - 140px);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    z-index: 9998;
+    border: 1px solid #e5e7eb;
+}
+
+.ai-chatbot-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: between;
+    align-items: center;
+}
+
+.ai-chatbot-header h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    flex-grow: 1;
+}
+
+.ai-chatbot-close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+
+.ai-chatbot-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.ai-chatbot-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ===============================================
+   CHAT MESSAGES AREA
+   =============================================== */
+
+.ai-chatbot-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #fafafa;
+}
+
+.user-message, .ai-message {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    line-height: 1.4;
+    font-size: 14px;
+}
+
+.user-message {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.ai-message {
+    background: white;
+    color: #374151;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.ai-message p {
+    margin: 0 0 8px 0;
+}
+
+.ai-message p:last-child {
+    margin-bottom: 0;
+}
+
+/* Typing indicator animation */
+.typing-indicator {
+    color: #6b7280;
+}
+
+.typing-indicator i {
+    margin-right: 8px;
+}
+
+/* ===============================================
+   CITATION LINKS STYLING
+   =============================================== */
+
+/* Special styling for citation links - blue theme */
+.ai-message .citation-link {
+    color: #ffffff !important;
+    background: #0066cc !important;
+    padding: 3px 6px !important;
+    border-radius: 4px !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 0.9em !important;
+    border: 1px solid #0066cc !important;
+    transition: all 0.2s ease !important;
+    display: inline-block !important;
+    margin: 0 1px !important;
+}
+
+.ai-message .citation-link:hover {
+    background: #004499 !important;
+    border-color: #004499 !important;
+    text-decoration: none !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 4px rgba(0, 102, 204, 0.3) !important;
+}
+
+/* Chat link styling */
+.ai-message .chat-link {
+    color: #0066cc;
+    text-decoration: underline;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.ai-message .chat-link:hover {
+    color: #004499;
+    text-decoration: underline;
+}
+
+/* Citation styling */
+.ai-message .citation-ref {
+    color: #667eea;
+    font-weight: 600;
+    padding: 2px 4px;
+    border-radius: 3px;
+    background: rgba(102, 126, 234, 0.1);
+    cursor: default;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    margin: 0 2px;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.ai-message sup {
+    font-size: 0.75em;
+    vertical-align: super;
+}
+
+/* ===============================================
+   COPY BUTTON STYLING
+   =============================================== */
+
+.copy-message-btn-bottom {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    color: #6b7280;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.copy-message-btn-bottom:hover {
+    background: #e5e7eb;
+    border-color: #9ca3af;
+    color: #374151;
+}
+
+.copy-message-btn-bottom i {
+    font-size: 11px;
+}
+
+/* ===============================================
+   INPUT AREA STYLING
+   =============================================== */
+
+.ai-chatbot-input-area {
+    padding: 15px 20px;
+    border-top: 1px solid #e5e7eb;
+    background: white;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+#global-chatbot-input {
+    flex: 1;
+    border: 1px solid #d1d5db;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 14px;
+    line-height: 1.4;
+    resize: none;
+    outline: none;
+    font-family: inherit;
+    background: #fafafa;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#global-chatbot-input:focus {
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.ai-chatbot-send-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.ai-chatbot-send-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.ai-chatbot-send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+@media (max-width: 480px) {
+    .ai-chatbot-window {
+        bottom: 90px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        max-width: none;
+        height: 450px;
+        max-height: calc(100vh - 120px);
+    }
+    
+    .ai-chatbot-container {
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .ai-chatbot-float-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+    
+    .ai-chatbot-messages {
+        padding: 15px;
+        gap: 12px;
+    }
+    
+    .user-message, .ai-message {
+        max-width: 90%;
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+    
+    .ai-chatbot-input-area {
+        padding: 12px 15px;
+    }
+    
+    #global-chatbot-input {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+@media (max-width: 320px) {
+    .ai-chatbot-header {
+        padding: 12px 15px;
+    }
+    
+    .ai-chatbot-header h5 {
+        font-size: 14px;
+    }
+    
+    .ai-chatbot-messages {
+        padding: 12px;
+    }
+}
+
+/* ===============================================
+   MARKDOWN CONTENT STYLING
+   =============================================== */
+
+.ai-message h1, .ai-message h2, .ai-message h3 {
+    margin: 12px 0 8px 0;
+    color: #1f2937;
+}
+
+.ai-message h1 { font-size: 18px; }
+.ai-message h2 { font-size: 16px; }
+.ai-message h3 { font-size: 14px; }
+
+.ai-message ul, .ai-message ol {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.ai-message li {
+    margin: 4px 0;
+}
+
+.ai-message code {
+    background: #f3f4f6;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 0.9em;
+    color: #e11d48;
+}
+
+.ai-message blockquote {
+    border-left: 3px solid #667eea;
+    padding-left: 12px;
+    margin: 8px 0;
+    color: #6b7280;
+    font-style: italic;
+}
+
+.ai-message strong {
+    color: #1f2937;
+}
+
+/* ===============================================
+   SMOOTH ANIMATIONS
+   =============================================== */
+
+.ai-chatbot-window {
+    animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-message, .ai-message {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

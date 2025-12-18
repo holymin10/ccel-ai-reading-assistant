@@ -1,0 +1,353 @@
+/**
+ * Responsive Design Elements for CCEL AI Chatbot
+ * 
+ * Mobile-first responsive design for the chatbot interface
+ * Author: Sungmin Choi & Youngha Kweon (Calvin University CS Senior Project)
+ */
+
+/* ===============================================
+   BASE MOBILE STYLES (Mobile First Approach)
+   =============================================== */
+
+/* Mobile-optimized floating button */
+.ai-chatbot-float-btn {
+    width: 55px;
+    height: 55px;
+    font-size: 20px;
+    bottom: 15px;
+    right: 15px;
+}
+
+/* Mobile chatbot window */
+.ai-chatbot-window {
+    position: fixed;
+    bottom: 80px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    height: 60vh;
+    max-height: 500px;
+    min-height: 300px;
+}
+
+/* ===============================================
+   TABLET STYLES (768px and up)
+   =============================================== */
+
+@media (min-width: 768px) {
+    .ai-chatbot-float-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .ai-chatbot-window {
+        bottom: 90px;
+        right: 20px;
+        left: auto;
+        width: 400px;
+        max-width: calc(100vw - 40px);
+        height: 500px;
+        max-height: calc(100vh - 140px);
+    }
+}
+
+/* ===============================================
+   DESKTOP STYLES (1024px and up)
+   =============================================== */
+
+@media (min-width: 1024px) {
+    .ai-chatbot-window {
+        width: 450px;
+        height: 550px;
+        max-height: calc(100vh - 140px);
+    }
+    
+    /* Better spacing for larger screens */
+    .ai-chatbot-messages {
+        padding: 24px;
+        gap: 18px;
+    }
+    
+    .user-message, .ai-message {
+        max-width: 80%;
+        padding: 14px 18px;
+        font-size: 15px;
+    }
+}
+
+/* ===============================================
+   LARGE DESKTOP STYLES (1440px and up)
+   =============================================== */
+
+@media (min-width: 1440px) {
+    .ai-chatbot-window {
+        width: 480px;
+        height: 600px;
+    }
+    
+    .ai-chatbot-messages {
+        padding: 28px;
+        gap: 20px;
+    }
+}
+
+/* ===============================================
+   LANDSCAPE MOBILE OPTIMIZATIONS
+   =============================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .ai-chatbot-window {
+        height: 80vh;
+        max-height: 400px;
+    }
+    
+    .ai-chatbot-messages {
+        padding: 12px;
+        gap: 10px;
+    }
+    
+    .user-message, .ai-message {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .ai-chatbot-input-area {
+        padding: 8px 15px;
+    }
+}
+
+/* ===============================================
+   HIGH DPI / RETINA DISPLAY OPTIMIZATIONS
+   =============================================== */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .ai-chatbot-float-btn {
+        box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+    }
+    
+    .ai-chatbot-window {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    }
+    
+    .user-message, .ai-message {
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* ===============================================
+   TOUCH DEVICE OPTIMIZATIONS
+   =============================================== */
+
+@media (hover: none) and (pointer: coarse) {
+    /* Larger touch targets */
+    .ai-chatbot-float-btn {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .ai-chatbot-close-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+    
+    .ai-chatbot-send-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+    
+    /* Better touch feedback */
+    .ai-chatbot-float-btn:active {
+        transform: scale(0.95);
+        transition: transform 0.1s;
+    }
+    
+    /* Larger copy buttons on touch devices */
+    .copy-message-btn-bottom {
+        padding: 12px 16px;
+        font-size: 14px;
+        min-height: 44px;
+    }
+    
+    /* Citation links optimized for touch */
+    .ai-message .citation-link {
+        min-width: 28px !important;
+        min-height: 28px !important;
+        padding: 6px 8px !important;
+    }
+}
+
+/* ===============================================
+   KEYBOARD NAVIGATION OPTIMIZATIONS
+   =============================================== */
+
+@media (hover: hover) and (pointer: fine) {
+    /* Enhanced hover states for mouse users */
+    .ai-chatbot-float-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+    
+    .copy-message-btn-bottom:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* ===============================================
+   REDUCED MOTION PREFERENCES
+   =============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-chatbot-window {
+        animation: none;
+    }
+    
+    .user-message, .ai-message {
+        animation: none;
+    }
+    
+    .ai-chatbot-float-btn,
+    .ai-chatbot-send-btn,
+    .copy-message-btn-bottom {
+        transition: none;
+    }
+    
+    .ai-chatbot-float-btn:hover,
+    .copy-message-btn-bottom:hover {
+        transform: none;
+    }
+}
+
+/* ===============================================
+   DARK MODE SUPPORT (System Preference)
+   =============================================== */
+
+@media (prefers-color-scheme: dark) {
+    .ai-chatbot-messages {
+        background: #1f2937;
+    }
+    
+    .ai-message {
+        background: #374151;
+        color: #f9fafb;
+        border-color: #4b5563;
+    }
+    
+    .ai-chatbot-input-area {
+        background: #374151;
+        border-color: #4b5563;
+    }
+    
+    #global-chatbot-input {
+        background: #4b5563;
+        border-color: #6b7280;
+        color: #f9fafb;
+    }
+    
+    #global-chatbot-input:focus {
+        background: #374151;
+        border-color: #667eea;
+    }
+    
+    .copy-message-btn-bottom {
+        background: #4b5563;
+        border-color: #6b7280;
+        color: #f9fafb;
+    }
+    
+    .copy-message-btn-bottom:hover {
+        background: #374151;
+        border-color: #9ca3af;
+    }
+}
+
+/* ===============================================
+   PRINT STYLES
+   =============================================== */
+
+@media print {
+    .ai-chatbot-container,
+    .ai-chatbot-window {
+        display: none !important;
+    }
+}
+
+/* ===============================================
+   ULTRA-WIDE DISPLAY SUPPORT
+   =============================================== */
+
+@media (min-width: 1920px) {
+    .ai-chatbot-container {
+        right: 40px;
+        bottom: 40px;
+    }
+    
+    .ai-chatbot-window {
+        right: 40px;
+        bottom: 110px;
+        width: 500px;
+        height: 650px;
+    }
+}
+
+/* ===============================================
+   VERY SMALL SCREENS (320px and below)
+   =============================================== */
+
+@media (max-width: 320px) {
+    .ai-chatbot-window {
+        left: 5px;
+        right: 5px;
+        bottom: 75px;
+        height: 50vh;
+        min-height: 280px;
+    }
+    
+    .ai-chatbot-header {
+        padding: 10px 15px;
+    }
+    
+    .ai-chatbot-header h5 {
+        font-size: 14px;
+    }
+    
+    .ai-chatbot-messages {
+        padding: 10px;
+        gap: 8px;
+    }
+    
+    .user-message, .ai-message {
+        padding: 8px 10px;
+        font-size: 12px;
+        max-width: 95%;
+    }
+    
+    .ai-chatbot-input-area {
+        padding: 8px 10px;
+    }
+    
+    #global-chatbot-input {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 8px 12px;
+    }
+    
+    .ai-chatbot-send-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+    
+    .ai-chatbot-float-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+        bottom: 10px;
+        right: 10px;
+    }
+}
